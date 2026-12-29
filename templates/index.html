@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop help</title>
+<style>
+body{font-family:Verdana,sans-serif;background:#e8eef2;color:#14212b;margin:0;padding:16px}
+main{max-width:420px;margin:auto;background:#fff;border:2px solid #1d5c63;padding:16px}
+#box{height:360px;overflow-y:auto}
+p{padding:8px 10px;background:#e8eef2;width:fit-content;max-width:85%}
+p.me{background:#1d5c63;color:#fff;margin-left:auto}
+form{display:flex;gap:8px}
+input{flex:1;padding:8px}
+button{background:#1d5c63;color:#fff;border:0;padding:8px 16px}
+</style>
+</head>
+<body>
+<main>
+  <h2>Shop help</h2>
+  <div id="box"><p>Hi! How can I help you?</p></div>
+  <form id="form">
+    <input id="msg" placeholder="Type your question" autocomplete="off" required>
+    <button>Send</button>
+  </form>
+</main>
+<script>
+const box = document.getElementById("box");
+const msg = document.getElementById("msg");
+
+function add(text, who) {
+  const p = document.createElement("p");
+  p.textContent = text;
+  p.className = who;
+  box.appendChild(p);
+  box.scrollTop = box.scrollHeight;
+}
+
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = msg.value;
+  add(text, "me");
+  msg.value = "";
+  try {
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: text})
+    });
+    add((await res.json()).reply, "bot");
+  } catch {
+    add("Could not reach the server. Please try again.", "bot");
+  }
+});
+</script>
+</body>
+</html>

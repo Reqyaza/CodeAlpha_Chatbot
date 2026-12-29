@@ -1,0 +1,10 @@
+[
+ {"q": ["hi", "hello", "hey there"], "a": "Hello! Ask me about orders, delivery, returns or payment."},
+ {"q": ["where is my order", "track my order", "order status"], "a": "Open My Orders and click Track to see your order status."},
+ {"q": ["how long does delivery take", "delivery time", "when will it arrive"], "a": "Delivery usually takes 3 to 5 working days."},
+ {"q": ["how to return a product", "return policy", "i want a refund"], "a": "You can return items within 7 days from My Orders. Refunds take 5 to 7 days."},
+ {"q": ["payment methods", "how can i pay", "is cash on delivery available"], "a": "We accept UPI, cards, net banking and cash on delivery."},
+ {"q": ["cancel my order", "how to cancel"], "a": "You can cancel from My Orders before the item is shipped."},
+ {"q": ["contact support", "talk to a human", "customer care number"], "a": "Email support@example.com and our team will reply within a day."},
+ {"q": ["thanks", "thank you", "bye"], "a": "You're welcome. Have a nice day!"}
+]
